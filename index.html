@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React CDN Prototype</title>
+
+    <!-- 1. Load Babel Standalone to compile JSX on the fly -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <!-- 2. Define an Import Map so our script knows where to find React -->
+    <script type="importmap">
+      {
+        "imports": {
+          "react": "https://esm.sh",
+          "react-dom/client": "https://esm.sh"
+        }
+      }
+    </script>
+</head>
+
+<body>
+
+    <!-- 3. The HTML element where React will inject our application -->
+    <div id="root"></div>
+
+    <!-- 4. Write your React component code directly here -->
+    <!-- CRITICAL: Notice type="text/babel" and type="module" -->
+    <script type="text/babel" data-type="module">
+        import { createRoot } from 'react-dom/client';
+        import React, { useState } from 'react';
+
+        export function CounterApp() {
+            const [count, setCount] = useState(0);
+            let [show, setShow] = useState(true);
+
+            setInterval(() => {
+                setShow(!show);
+            }, 3000);
+
+            return (
+                <div
+                    style={{ fontFamily: 'sans-serif', padding: '40px', textAlign: 'center' }}
+                >
+                    <h1>Hello from React CDN! 🚀</h1>
+                    <p>
+                        This entire app runs straight out of a single HTML file without terminal
+                        builds.
+                    </p>
+
+                    <div style={{ margin: '20px' }}>
+                        <h2>Count: {count}</h2>
+                        {show && (
+                            <button
+                                onClick={() => setCount(count + 1)}
+                                style={{
+                                    padding: '10px 20px',
+                                    fontSize: '16px',
+                                    cursor: 'pointer',
+                                }}
+                            >
+                                <span>Sempre permitir</span> {show}
+                            </button>
+                        )}
+                    </div>
+                </div>
+            );
+        }
+
+        // 5. Render the application into the DOM root element
+        const container = document.getElementById('root');
+        const root = createRoot(container);
+        root.render(<CounterApp />);
+    </script>
+
+</body>
+
+</html>
